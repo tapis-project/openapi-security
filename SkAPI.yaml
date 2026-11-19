@@ -4272,7 +4272,7 @@ components:
         roleName:
           $ref: '#/components/schemas/RoleNameString'
         orAdmin:
-          description: User is a Tenant Admin
+          description: Or user is a tenant admin
           type: boolean
     ReqUserHasRoleMulti:
       type: object
@@ -4290,7 +4290,7 @@ components:
           items:
             $ref: '#/components/schemas/RoleNameString'
         orAdmin:
-          description: User is a Tenant Admin
+          description: Or user is a tenant admin
           type: boolean
     ReqUserIsAdmin:
       type: object
@@ -4316,7 +4316,7 @@ components:
         permSpec:
           type: string
         orAdmin:
-          description: User is a Tenant Admin
+          description: Or user is a tenant admin
           type: boolean
         roleTypes:
           allOf:
@@ -4341,7 +4341,7 @@ components:
             type: string
         orAdmin:
           type: boolean
-          description: User is a Tenant Admin
+          description: Or user is a tenant admin
         roleTypes:
           allOf:
             - $ref: '#/components/schemas/RoleTypeSet'
