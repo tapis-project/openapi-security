@@ -161,58 +161,6 @@ paths:
       deprecated: true
 
   # --- Paths for Roles ------------------------------------------
-#  /security/role/addChild:
-#    post:
-#      tags:
-#        - Role
-#      description: |
-#        Add a child role to another role using a request body. If the child already exists, then the request has no
-#        effect and the change count returned is zero. Otherwise, the child is added and the change count is one.
-#        Supported only for roles of type *USER*.
-#
-#        The user@tenant identity specified in JWT is authorized to make this request only if that user is an
-#        administrator or if the user owns both the parent and child roles.
-#      operationId: addChildRole
-#      security:
-#        - TapisJWT: []
-#      requestBody:
-#        content:
-#          application/json:
-#            schema:
-#              $ref: '#/components/schemas/ReqAddChildRole'
-#        required: true
-#      responses:
-#        '200':
-#          description: Child assigned to parent role.
-#          content:
-#            application/json:
-#              schema:
-#                $ref: '#/components/schemas/RespChangeCount'
-#        '400':
-#          description: Input error.
-#          content:
-#            application/json:
-#              schema:
-#                $ref: '#/components/schemas/RespBasic'
-#        '401':
-#          description: Not authorized.
-#          content:
-#            application/json:
-#              schema:
-#                $ref: '#/components/schemas/RespBasic'
-#        '404':
-#          description: Named role not found.
-#          content:
-#            application/json:
-#              schema:
-#                $ref: '#/components/schemas/RespName'
-#        '500':
-#          description: Server error.
-#          content:
-#            application/json:
-#              schema:
-#                $ref: '#/components/schemas/RespBasic'
-#      deprecated: true
   /security/role/addPerm:
     post:
       tags:
