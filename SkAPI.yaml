@@ -1860,6 +1860,13 @@ paths:
           schema:
             type: string
             default: ''
+        - name: roleTypes
+          in: query
+          description: Comma separated list of role types
+          style: form
+          explode: false
+          schema:
+            $ref: '#/components/schemas/RoleTypeSet'
       responses:
         '200':
           description: List of permissions assigned to the user.
@@ -1966,6 +1973,13 @@ paths:
           in: query
           schema:
             type: string
+        - name: roleTypes
+          in: query
+          description: Comma separated list of role types
+          style: form
+          explode: false
+          schema:
+            $ref: '#/components/schemas/RoleTypeSet'
       responses:
         '200':
           description: Sorted list of users assigned a permission.
@@ -3969,6 +3983,11 @@ components:
       type: string
       minLength: 1
       maxLength: 60
+    RoleTypeSet:
+      type: array
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/RoleTypeEnum'
     DescriptionString:
       type: string
       maxLength: 2048
@@ -4003,6 +4022,12 @@ components:
           $ref: '#/components/schemas/RoleNameString'
         permSpec:
           type: string
+        roleTypes:
+          allOf:
+            - $ref: '#/components/schemas/RoleTypeSet'
+          default:
+            - "USER"
+            - "USER_DEFAULT"
     ReqPreviewPathPrefix:
       type: object
       required:
@@ -4065,6 +4090,12 @@ components:
           $ref: '#/components/schemas/RoleNameString'
         permSpec:
           type: string
+        roleTypes:
+          allOf:
+            - $ref: '#/components/schemas/RoleTypeSet'
+          default:
+            - "USER"
+            - "USER_DEFAULT"
     ReqReplacePathPrefix:
       type: object
       required:
@@ -4241,6 +4272,7 @@ components:
         roleName:
           $ref: '#/components/schemas/RoleNameString'
         orAdmin:
+          description: User is a Tenant Admin
           type: boolean
     ReqUserHasRoleMulti:
       type: object
@@ -4258,6 +4290,7 @@ components:
           items:
             $ref: '#/components/schemas/RoleNameString'
         orAdmin:
+          description: User is a Tenant Admin
           type: boolean
     ReqUserIsAdmin:
       type: object
@@ -4283,7 +4316,14 @@ components:
         permSpec:
           type: string
         orAdmin:
+          description: User is a Tenant Admin
           type: boolean
+        roleTypes:
+          allOf:
+            - $ref: '#/components/schemas/RoleTypeSet'
+          default:
+            - "USER"
+            - "USER_DEFAULT"
     ReqUserIsPermittedMulti:
       type: object
       required:
@@ -4301,6 +4341,13 @@ components:
             type: string
         orAdmin:
           type: boolean
+          description: User is a Tenant Admin
+        roleTypes:
+          allOf:
+            - $ref: '#/components/schemas/RoleTypeSet'
+          default:
+            - "USER"
+            - "USER_DEFAULT"
     ReqRevokeUserPermission:
       type: object
       required:
