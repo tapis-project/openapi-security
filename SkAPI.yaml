@@ -3957,12 +3957,6 @@ components:
           $ref: '#/components/schemas/RoleNameString'
         permSpec:
           type: string
-        roleTypes:
-          allOf:
-            - $ref: '#/components/schemas/RoleTypeSet'
-          default:
-            - "USER"
-            - "USER_DEFAULT"
     ReqPreviewPathPrefix:
       type: object
       required:
@@ -4025,12 +4019,6 @@ components:
           $ref: '#/components/schemas/RoleNameString'
         permSpec:
           type: string
-        roleTypes:
-          allOf:
-            - $ref: '#/components/schemas/RoleTypeSet'
-          default:
-            - "USER"
-            - "USER_DEFAULT"
     ReqReplacePathPrefix:
       type: object
       required:
