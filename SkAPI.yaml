@@ -3942,19 +3942,6 @@ components:
     # -------------------------------------------------------------------------
     # --- Request objects -----------------------------------------------------
     # -------------------------------------------------------------------------
-    ReqAddChildRole:
-      type: object
-      required:
-        - roleTenant
-        - parentRoleName
-        - childRoleName
-      properties:
-        roleTenant:
-          type: string
-        parentRoleName:
-          $ref: '#/components/schemas/RoleNameString'
-        childRoleName:
-          $ref: '#/components/schemas/RoleNameString'
     ReqAddRolePermission:
       type: object
       required:
